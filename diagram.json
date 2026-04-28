@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "author": "Murilo Rangel de França",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-breadboard-half",
+      "id": "bb1",
+      "top": 256.7,
+      "left": -111.5,
+      "rotate": 270,
+      "attrs": {}
+    },
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": -41.2,
+      "left": -4.24,
+      "rotate": 180,
+      "attrs": {}
+    },
+    { "type": "wokwi-ir-remote", "id": "remote1", "top": 163.2, "left": -249.6, "attrs": {} },
+    {
+      "type": "wokwi-ir-receiver",
+      "id": "ir1",
+      "top": 216.02,
+      "left": 22.75,
+      "rotate": 90,
+      "attrs": {}
+    },
+    { "type": "wokwi-servo", "id": "servo1", "top": 228.4, "left": 230.4, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo2", "top": 324.4, "left": 230.4, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo4", "top": 122.8, "left": 230.4, "attrs": {} },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 419.7,
+      "left": 282.9,
+      "rotate": 90,
+      "attrs": { "volume": "0.1" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "bb1:tn.25", "bb1:bn.25", "black", [ "h0" ] ],
+    [ "bb1:27t.a", "bb1:tn.22", "black", [ "h0" ] ],
+    [ "bb1:tn.23", "esp:GND.2", "black", [ "h-28.9", "v-94.8" ] ],
+    [ "esp:5V", "bb1:bp.24", "red", [ "h86.77", "v258" ] ],
+    [ "esp:3V3", "bb1:26t.a", "red", [ "v38.4", "h-163.35", "v76.8" ] ],
+    [ "ir1:GND", "bb1:27t.b", "", [ "$bb" ] ],
+    [ "ir1:VCC", "bb1:26t.b", "", [ "$bb" ] ],
+    [ "ir1:DAT", "bb1:25t.b", "", [ "$bb" ] ],
+    [ "esp:15", "bb1:25t.a", "#8f4814", [ "h-76.8", "v268.8" ] ],
+    [ "servo2:PWM", "esp:25", "#8f4814", [ "h-57.6", "v-326.2" ] ],
+    [ "servo1:PWM", "esp:26", "#8f4814", [ "h-38.4", "v-239.8" ] ],
+    [ "servo4:PWM", "esp:27", "#8f4814", [ "h-28.8", "v-143.8" ] ],
+    [ "esp:33", "bz1:2", "#8f4814", [ "h67.05", "v384.4" ] ],
+    [ "servo4:GND", "bb1:bn.22", "black", [ "h0" ] ],
+    [ "servo1:GND", "bb1:bn.20", "black", [ "h0" ] ],
+    [ "servo2:GND", "bb1:bn.11", "black", [ "h0" ] ],
+    [ "bz1:1", "bb1:bn.5", "black", [ "h0" ] ],
+    [ "servo2:V+", "bb1:bp.10", "red", [ "h0" ] ],
+    [ "servo1:V+", "bb1:bp.19", "red", [ "h0" ] ],
+    [ "servo4:V+", "bb1:bp.23", "red", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
